@@ -4,6 +4,12 @@ const categories = [
   {id:'park', title:'Аквапарки', image:'/images/waterpark.png', media:projectMedia.park},
   {id:'public', title:'Общественные бассейны', image:'/images/projects/public-01.jpg', media:projectMedia.public},
   {id:'private', title:'Частные бассейны', image:'/images/private-pool.jpg', groups:[{id:'composite',title:'Композитные бассейны',cover:'/images/composite-cover.png',media:[
+    {src:'/images/composite-added-1.png',title:'Композитный бассейн с закруглёнными углами и каменной террасой',width:872,height:500},
+    {src:'/images/composite-added-2.png',title:'Длинный композитный бассейн на деревянной террасе',width:1479,height:1063},
+    {src:'/images/composite-added-3.png',title:'Прямоугольный композитный бассейн с широкой лестницей',width:1488,height:1057},
+    {src:'/images/composite-added-4.png',title:'Компактный композитный бассейн на террасе',width:1478,height:1064},
+    {src:'/images/composite-added-5.png',title:'Круглая композитная чаша у зоны отдыха',width:1477,height:1065},
+    {src:'/images/composite-added-6.png',title:'Композитный бассейн с широкой лестницей — панорамный вид',width:2164,height:727},
     {src:'/images/composite-1.png',title:'Прямоугольная чаша с широкими ступенями'},
     {src:'/images/composite-2.png',title:'Чаша с полукруглой лестницей'},
     {src:'/images/composite-3.png',title:'Бассейн с террасой в саду'},
