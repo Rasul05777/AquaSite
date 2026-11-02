@@ -94,3 +94,24 @@ body{margin:0;min-width:0}
  .hero-directions a::after{content:"";width:8.4vw;height:2px;background:#50d8ed}
  .catalog-mode .hero>.hero-summary{display:none}
 }
+
+/* Water surface treatment based on the supplied visual reference. */
+.header .brand{background:none}
+.header .brand-image{opacity:1;mix-blend-mode:normal;clip-path:none;object-fit:contain}
+body{background:#c7edf5}
+.service-strip,.projects,.about,.project-catalog{
+ background-color:#c7edf5;
+ background-image:linear-gradient(90deg,rgba(230,249,253,.25),rgba(235,250,253,.64) 48%,rgba(230,249,253,.25)),url('/images/water-texture.png');
+ background-size:100% 100%,100% auto;
+ background-repeat:no-repeat,repeat-y;
+ background-position:center,center top;
+}
+.project-card,.catalog-group,.catalog-empty{background:rgba(228,247,252,.83);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 28px #07516b12}
+.catalog-gallery figure{background:rgba(236,252,255,.65);border:2px solid #fff;padding:3px;box-shadow:0 8px 24px #07516b20}
+.catalog-breadcrumbs,.portfolio-note,.service-strip a>span>span,.about-copy>p:not(.eyebrow){color:#244c63}
+.project-catalog h1::after{content:"";display:block;width:80px;height:3px;background:#29b8d6;margin-top:16px}
+.about-image{display:none}
+@media(max-width:640px){
+ .catalog-gallery figure{padding:2px}
+ .service-strip,.projects,.about,.project-catalog{background-size:100% 100%,auto 780px;background-position:center top}
+}
