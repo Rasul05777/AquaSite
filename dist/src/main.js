@@ -9,7 +9,7 @@ const categories = [
     {src:'/images/composite-added-3.png',title:'Прямоугольный композитный бассейн с широкой лестницей',width:1488,height:1057},
     {src:'/images/composite-added-4.png',title:'Компактный композитный бассейн на террасе',width:1478,height:1064},
     {src:'/images/composite-added-5.png',title:'Круглая композитная чаша у зоны отдыха',width:1477,height:1065},
-    {src:'/images/composite-added-6.png',title:'Композитный бассейн с широкой лестницей — панорамный вид',width:2164,height:727},
+    {src:'/images/composite-panorama-no-margins.png',title:'Композитный бассейн с широкой лестницей — панорамный вид',width:1280,height:325},
     {src:'/images/composite-1.png',title:'Прямоугольная чаша с широкими ступенями'},
     {src:'/images/composite-2.png',title:'Чаша с полукруглой лестницей'},
     {src:'/images/composite-3.png',title:'Бассейн с террасой в саду'},
