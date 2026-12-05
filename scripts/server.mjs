@@ -5,7 +5,7 @@ import path from 'node:path';
 const root = process.cwd();
 const portArg = process.argv.indexOf('--port');
 const port = Number(process.env.PORT || (portArg >= 0 && process.argv[portArg + 1]) || 5173);
-const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.webp':'image/webp', '.ttf':'font/ttf', '.mp4':'video/mp4' };
+const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript', '.jpg':'image/jpeg', '.png':'image/png', '.gif':'image/gif', '.svg':'image/svg+xml', '.webp':'image/webp', '.ttf':'font/ttf', '.mp4':'video/mp4' };
 http.createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);

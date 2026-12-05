@@ -8,10 +8,44 @@
   <link rel="icon" href="/images/aquaspektr-logo-transparent.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/styles.css?v=b7f94d3966f3">
   <link rel="stylesheet" href="/src/refinement.css?v=25540a11e266">
-  <link rel="stylesheet" href="/src/hero.css?v=3c6b63dc67f3">
+  <link rel="stylesheet" href="/src/hero.css?v=264b52914a64">
   <link rel="preload" as="image" href="/images/hero-reference.png">
 </head>
 <body>
+<div class="site-splash" id="site-splash" hidden>
+  <img alt="" fetchpriority="high" width="640" height="360">
+  <button type="button">Пропустить заставку</button>
+</div>
+<script>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const splash = document.getElementById('site-splash');
+    const image = splash.querySelector('img');
+    let animationTimer;
+    const deadline = setTimeout(dismiss, 4500);
+
+    function dismiss() {
+      if (splash.classList.contains('site-splash-leaving')) return;
+      clearTimeout(deadline);
+      clearTimeout(animationTimer);
+      splash.classList.add('site-splash-leaving');
+      setTimeout(() => splash.remove(), 650);
+    }
+
+    image.addEventListener('load', () => {
+      animationTimer = setTimeout(dismiss, 3000);
+    }, { once: true });
+    image.addEventListener('error', dismiss, { once: true });
+    splash.querySelector('button').addEventListener('click', dismiss);
+    document.addEventListener('focusin', (event) => {
+      if (!splash.contains(event.target) && splash.isConnected) dismiss();
+    });
+
+    splash.hidden = false;
+    image.src = '/images/water-splash.gif';
+  })();
+</script>
 <a class="skip-link" href="#projects">Перейти к содержимому</a>
 <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg"><defs>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
