@@ -173,6 +173,18 @@ export const projectMedia = {
   ],
   "public": [
     {
+      "src": "/images/projects/public-indoor-steps.png",
+      "title": "Крытый бассейн с синим потолком и лестницей",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "src": "/images/projects/public-indoor-panorama.png",
+      "title": "Панорама крытого бассейна с шезлонгами",
+      "width": 1280,
+      "height": 720
+    },
+    {
       "src": "/images/projects/public-01.jpg",
       "title": "Фото 01",
       "width": 1800,

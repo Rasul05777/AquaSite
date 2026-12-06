@@ -1,4 +1,4 @@
-import { projectMedia } from './project-media.js?v=532c0ba65010';
+import { projectMedia } from './project-media.js?v=b77f611722e2';
 const icon = (name) => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 const categories = [
   {id:'park', title:'Аквапарки', image:'/images/waterpark.png', media:projectMedia.park},

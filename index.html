@@ -9,48 +9,32 @@
   <link rel="stylesheet" href="/src/styles.css">
   <link rel="stylesheet" href="/src/refinement.css">
   <link rel="stylesheet" href="/src/hero.css">
+  <link rel="stylesheet" href="/src/splash-screen.css">
   <link rel="preload" as="image" href="/images/hero-reference.png">
 </head>
 <body>
-<div class="site-splash" id="site-splash" hidden>
-  <video muted playsinline preload="auto" width="640" height="360" aria-hidden="true"></video>
-</div>
+<div class="splash-screen" id="splash-screen" aria-hidden="true" hidden></div>
 <script>
   (() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const splash = document.getElementById('site-splash');
-    const video = splash.querySelector('video');
-    let deadline = setTimeout(dismiss, 1500);
-
-    function dismiss() {
-      if (splash.classList.contains('site-splash-leaving')) return;
-      clearTimeout(deadline);
-      document.removeEventListener('keydown', onKeydown);
-      splash.classList.add('site-splash-leaving');
-      setTimeout(() => {
-        video.pause();
-        splash.remove();
-      }, 950);
+    const splash = document.getElementById('splash-screen');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches || document.hidden) return;
+    try {
+      if (sessionStorage.getItem('aquaspektr-splash-seen')) return;
+      sessionStorage.setItem('aquaspektr-splash-seen', '1');
+    } catch {
+      return;
     }
-
-    video.addEventListener('playing', () => {
-      if (splash.classList.contains('site-splash-leaving')) return;
-      clearTimeout(deadline);
-      deadline = setTimeout(dismiss, 3500);
-    }, { once: true });
-    video.addEventListener('ended', dismiss, { once: true });
-    video.addEventListener('error', dismiss, { once: true });
-    function onKeydown(event) {
-      if (event.key === 'Tab' || event.key === 'Escape') dismiss();
-    }
-
-    document.addEventListener('keydown', onKeydown);
 
     splash.hidden = false;
-    video.muted = true;
-    video.src = '/images/water-splash.mp4';
-    video.play().catch(dismiss);
+    const timeout = setTimeout(() => splash.remove(), 2800);
+    import('/src/splash-screen.js')
+      .then(({ SplashScreen }) => {
+        if (!splash.isConnected) return;
+        return new SplashScreen(splash, reducedMotion).play();
+      })
+      .catch(() => splash.remove())
+      .finally(() => clearTimeout(timeout));
   })();
 </script>
 <a class="skip-link" href="#projects">Перейти к содержимому</a>

@@ -1,0 +1,81 @@
+.splash-screen:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, #0a4058 0%, #051d31 52%, #020d1a 100%);
+}
+
+.splash-water {
+  position: absolute;
+  inset: -6%;
+  will-change: transform, opacity;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, #045c7850, #01101de8 72%),
+    url('/images/splash-caustics.svg') center / cover no-repeat;
+}
+
+.splash-stage {
+  position: relative;
+  width: min(74vw, 520px, 140vh);
+  aspect-ratio: 223 / 102;
+}
+
+.splash-outline,
+.splash-reflection {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.splash-outline {
+  opacity: 0;
+  stroke: #9deaff;
+  stroke-width: 0.68;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.splash-logo-artwork {
+  position: absolute;
+  width: 116.144%;
+  max-width: none;
+  height: auto;
+  inset: 0 auto auto -11.211%;
+  opacity: 0;
+}
+
+.splash-reflection {
+  overflow: hidden;
+  /* The 259px artwork is cropped to the same 223px viewBox as the paths. */
+  mask: url('/images/aquaspektr-logo-transparent.svg') 69.444% 0 / 116.144% auto no-repeat;
+
+}
+
+.splash-gleam {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: url('/images/splash-caustics.svg') center / cover no-repeat;
+  mask-image: linear-gradient(105deg, transparent 26%, black 47%, transparent 68%);
+  will-change: transform, opacity;
+}
+
+@media (max-width: 600px) {
+  .splash-stage { width: min(86vw, 140vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-screen:not([hidden]) { display: none; }
+}
+
+.splash-stage-light .splash-outline {
+  stroke-dashoffset: 0;
+}
