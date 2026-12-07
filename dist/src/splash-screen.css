@@ -7,51 +7,46 @@
   overflow: hidden;
   isolation: isolate;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 48%, #0a4058 0%, #051d31 52%, #020d1a 100%);
+  background: #4aa7be;
 }
 
 .splash-water {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  will-change: opacity;
-  background: linear-gradient(160deg, #193e59, #00647d 52%, #0287a2);
+  background: #4aa7be url('/images/splash-water-surface.webp') center / cover no-repeat;
 }
 
-.splash-water canvas,
-.splash-water::after {
+.splash-water canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.splash-water::after {
-  content: '';
-  background: radial-gradient(ellipse at 50% 46%, #03162794, transparent 72%),
-    linear-gradient(180deg, #04192c66, transparent 34%, #00152b33);
 }
 
 .splash-stage {
   position: relative;
-  width: min(74vw, 520px, 140vh);
+  width: min(87vw, 1240px, 142vh);
   aspect-ratio: 223 / 102;
 }
 
 .splash-outline,
-.splash-reflection {
+.splash-trails,
+.splash-fill {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
+.splash-outline,
+.splash-fill {
+  --front: -16%;
+  mask-image: linear-gradient(90deg, #000 calc(var(--front) - 13%), transparent var(--front));
+}
+
 .splash-outline {
-  opacity: 0;
-  stroke: #9deaff;
-  stroke-width: 0.68;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  stroke: #e4ffff;
+  stroke-width: .67;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
@@ -62,33 +57,30 @@
   max-width: none;
   height: auto;
   inset: 0 auto auto -11.211%;
-  opacity: 0;
 }
 
-.splash-reflection {
-  overflow: hidden;
-  /* The 259px artwork is cropped to the same 223px viewBox as the paths. */
-  mask: url('/images/aquaspektr-logo-transparent.svg') 69.444% 0 / 116.144% auto no-repeat;
-
+.splash-trails {
+  overflow: visible;
+  opacity: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.splash-gleam {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: url('/images/splash-caustics.svg') center / cover no-repeat;
-  mask-image: linear-gradient(105deg, transparent 26%, black 47%, transparent 68%);
-  will-change: transform, opacity;
+.splash-trail-front {
+  stroke: #f0ffff;
+  stroke-width: .66;
+}
+
+.splash-trail-halo {
+  stroke: #96ecf5;
+  stroke-width: 2.25;
+  opacity: .42;
 }
 
 @media (max-width: 600px) {
-  .splash-stage { width: min(86vw, 140vh); }
+  .splash-stage { width: min(87vw, 125vh); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .splash-screen:not([hidden]) { display: none; }
-}
-
-.splash-stage-light .splash-outline {
-  stroke-dashoffset: 0;
 }

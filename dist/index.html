@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/src/styles.css?v=b7f94d3966f3">
   <link rel="stylesheet" href="/src/refinement.css?v=25540a11e266">
   <link rel="stylesheet" href="/src/hero.css?v=3c6b63dc67f3">
-  <link rel="stylesheet" href="/src/splash-screen.css?v=02ec10bfbc64">
+  <link rel="stylesheet" href="/src/splash-screen.css?v=a183bd1d5175">
   <link rel="preload" as="image" href="/images/hero-reference.png">
 </head>
 <body>
@@ -27,8 +27,8 @@
     }
 
     splash.hidden = false;
-    const timeout = setTimeout(() => splash.remove(), 2800);
-    import('/src/splash-screen.js?v=72e313ccadd7')
+    const timeout = setTimeout(() => splash.remove(), 4100);
+    import('/src/splash-screen.js?v=8aea8f89a1c6')
       .then(({ SplashScreen }) => {
         if (!splash.isConnected) return;
         return new SplashScreen(splash, reducedMotion).play();

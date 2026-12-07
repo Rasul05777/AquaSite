@@ -27,7 +27,7 @@
     }
 
     splash.hidden = false;
-    const timeout = setTimeout(() => splash.remove(), 2800);
+    const timeout = setTimeout(() => splash.remove(), 4100);
     import('/src/splash-screen.js')
       .then(({ SplashScreen }) => {
         if (!splash.isConnected) return;
