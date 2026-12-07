@@ -12,6 +12,7 @@ const main = (await readFile('dist/src/main.js','utf8')).replace("'./project-med
 await writeFile('dist/src/main.js',main);
 const splash = (await readFile('dist/src/splash-screen.js','utf8'))
   .replace('./vendor/gsap.min.js', `./vendor/gsap.min.js?v=${await version('dist/src/vendor/gsap.min.js')}`)
+  .replace('./splash-water.js', `./splash-water.js?v=${await version('dist/src/splash-water.js')}`)
   .replace('./splash-logo-paths.js', `./splash-logo-paths.js?v=${await version('dist/src/splash-logo-paths.js')}`);
 await writeFile('dist/src/splash-screen.js', splash);
 let html=await readFile('dist/index.html','utf8');

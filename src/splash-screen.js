@@ -1,3 +1,4 @@
+import { mountSplashWater } from './splash-water.js';
 import { logoPaths } from './splash-logo-paths.js';
 
 let gsapReady;
@@ -58,6 +59,9 @@ export class SplashScreen {
     }
 
     return new Promise((resolve) => {
+      const surface = this.lightweight ? null : mountSplashWater(water);
+      const clock = { seconds: 0 };
+      surface?.draw(0);
       const timeline = gsap.timeline({ paused: true, onComplete: finish });
       const stop = new AbortController();
       const options = { signal: stop.signal };
@@ -67,6 +71,7 @@ export class SplashScreen {
         clearTimeout(deadline);
         stop.abort();
         timeline.kill();
+        surface?.destroy();
         stage.closest('.splash-screen')?.remove();
         resolve();
       }
@@ -82,8 +87,11 @@ export class SplashScreen {
         timeline.to(outline, { opacity: 1, duration: 0.45 }, 0.3);
       } else {
         timeline
-          .to(water, { opacity: 0.48, duration: 0.3 }, 0)
-          .to(water, { xPercent: 4, yPercent: -3, scale: 1.08, duration: 2.2, ease: 'none' }, 0)
+          .to(water, { opacity: 0.86, duration: 0.3 }, 0)
+          .to(clock, {
+            seconds: 2.2, duration: 2.2, ease: 'none',
+            onUpdate: () => surface?.draw(clock.seconds)
+          }, 0)
           .set(outline, { opacity: 1 }, 0.3)
           .to(outline.querySelectorAll('path'), {
             strokeDashoffset: 0, duration: 0.48, stagger: { amount: 0.02 }, ease: 'power2.out'
