@@ -1,5 +1,5 @@
 import { mountSplashWater } from './splash-water.js?v=9f2f6184e4ac';
-import { logoPaths } from './splash-logo-paths.js?v=275ee62d63ca';
+import { logoArtwork, lightTrails } from './splash-logo-paths.js?v=08e67963f340';
 
 let gsapReady;
 
@@ -14,8 +14,6 @@ function loadGsap() {
   return gsapReady;
 }
 
-const artwork = '/images/aquaspektr-logo-transparent.svg';
-
 export class SplashScreen {
   constructor(root, reducedMotion) {
     this.root = root;
@@ -26,18 +24,13 @@ export class SplashScreen {
   }
 
   async play() {
-    const logo = new Image();
-    logo.className = 'splash-logo-artwork';
-    logo.alt = '';
-    logo.src = artwork;
-
     const water = document.createElement('div');
     water.className = 'splash-water';
     this.root.prepend(water);
     const texture = new Image();
     texture.src = '/images/splash-water-surface.webp';
     const [gsap] = await Promise.all([
-      loadGsap(), logo.decode(), texture.decode().catch(() => null)
+      loadGsap(), texture.decode().catch(() => null)
     ]);
     if (!this.root.isConnected || this.reducedMotion.matches || document.hidden) {
       this.root.remove();
@@ -47,40 +40,19 @@ export class SplashScreen {
     const stage = document.createElement('div');
     stage.className = 'splash-stage';
     stage.innerHTML = `
-      <svg class="splash-outline" viewBox="25 0 223 102" fill="none">
-        ${logoPaths.map(path => `<path d="${path}"/>`).join('')}
+      <svg class="splash-logo" viewBox="0 0 634 354" aria-hidden="true">
+        ${logoArtwork}
       </svg>
-      <div class="splash-fill"></div>
-      <svg class="splash-trails" viewBox="25 0 223 102" fill="none">
-        <path class="splash-trail-halo"/>
-        <path class="splash-trail-front"/>
-        <path class="splash-trail-front" opacity=".65"/>
+      <svg class="splash-trails" viewBox="0 0 634 354" fill="none" aria-hidden="true">
+        ${lightTrails.map((path, index) => `<path class="splash-trail splash-trail-${index}" d="${path}" pathLength="1"/>`).join('')}
       </svg>`;
-    const fill = stage.querySelector('.splash-fill');
-    fill.append(logo);
     this.root.append(stage);
 
     const surface = !this.lightweight && texture.naturalWidth ? mountSplashWater(water, texture) : null;
-    const flow = { time: 0, front: 24 };
-    const outline = stage.querySelector('.splash-outline');
+    const clock = { time: 0 };
+    const logo = stage.querySelector('.splash-logo');
     const trails = stage.querySelector('.splash-trails');
-    const strands = Array.from(trails.children);
-
-    // Three strands of a single flow curl around the emblem and cross both lines of type.
-    function drawTrails() {
-      for (const [index, path] of strands.entries()) {
-        const points = [];
-        for (let step = 0; step <= 20; step++) {
-          const fraction = step / 20;
-          const x = flow.front - (1 - fraction) * 62;
-          const phase = x * 0.107 - flow.time * 2.15 + index * 0.24;
-          const y = 52 + Math.sin(phase) * (31 - 7 * fraction)
-            + Math.sin(phase * 2.1) * 3 + index * 1.15;
-          points.push(`${step === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`);
-        }
-        path.setAttribute('d', points.join(' '));
-      }
-    }
+    const strands = trails.querySelectorAll('path');
 
     surface?.draw(0);
     return new Promise((resolve) => {
@@ -105,19 +77,25 @@ export class SplashScreen {
         if (event.key === 'Tab' || event.key === 'Escape') finish();
       }, options);
 
+      if (surface) {
+        timeline.to(clock, {
+          time: 3, duration: 3, ease: 'none',
+          onUpdate: () => surface.draw(clock.time)
+        }, 0);
+      }
+
       if (!this.lightweight) {
         timeline
-          .to(flow, { time: 3, duration: 3, ease: 'none',
-            onUpdate: () => surface?.draw(flow.time) }, 0)
-          .to(flow, { front: 283, duration: 1.58, ease: 'sine.inOut', onUpdate: drawTrails }, 0.24)
-          .to(trails, { opacity: 1, duration: 0.2 }, 0.28)
-          .to(trails, { opacity: 0, duration: 0.28 }, 1.58);
+          .to(trails, { opacity: 1, duration: 0.18 }, 0.15)
+          .to(strands, { strokeDashoffset: -0.64, duration: 1.56, stagger: 0.035,
+            ease: 'sine.inOut' }, 0.14)
+          .to(trails, { opacity: 0, duration: 0.32 }, 1.4);
       }
 
       timeline
-        .to(outline, { '--front': '115%', duration: 1.47, ease: 'sine.inOut' }, 0.24)
-        .to(fill, { '--front': '115%', duration: 1.51, ease: 'sine.inOut' }, 0.41)
-        .to(outline, { opacity: 0, duration: 0.52, ease: 'sine.inOut' }, 1.47)
+        .to(logo, { '--edge': '100%', duration: 1.25, ease: 'sine.inOut' }, 0.25)
+        .to(logo, { '--fill': 1, duration: 0.7, ease: 'sine.inOut' }, 0.88)
+        .to(logo, { opacity: 0, duration: 0.3, ease: 'sine.inOut' }, 2.19)
         .to(root, { opacity: 0, duration: 0.55, ease: 'sine.inOut' }, 2.45)
         .play();
     });

@@ -16,7 +16,9 @@
   background: #4aa7be url('/images/splash-water-surface.webp') center / cover no-repeat;
 }
 
-.splash-water canvas {
+.splash-water canvas,
+.splash-logo,
+.splash-trails {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -25,61 +27,50 @@
 
 .splash-stage {
   position: relative;
-  width: min(87vw, 1240px, 142vh);
-  aspect-ratio: 223 / 102;
+  width: min(100vw, 178vh);
+  aspect-ratio: 634 / 354;
 }
 
-.splash-outline,
-.splash-trails,
-.splash-fill {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.splash-logo {
+  --edge: 7%;
+  --fill: 0;
+  stroke: none;
+  mask-image: linear-gradient(90deg, #000 calc(var(--edge) - 12%), transparent var(--edge));
 }
 
-.splash-outline,
-.splash-fill {
-  --front: -16%;
-  mask-image: linear-gradient(90deg, #000 calc(var(--front) - 13%), transparent var(--front));
-}
-
-.splash-outline {
-  stroke: #e4ffff;
-  stroke-width: .67;
+.splash-symbol {
+  fill: url('#aqua-logo-water');
+  fill-opacity: var(--fill);
+  stroke: #e3fbff;
+  stroke-width: 2;
   stroke-linejoin: round;
-  stroke-linecap: round;
 }
 
-.splash-logo-artwork {
-  position: absolute;
-  width: 116.144%;
-  max-width: none;
-  height: auto;
-  inset: 0 auto auto -11.211%;
+.splash-lettering {
+  fill: url('#aqua-logo-metal');
+  fill-opacity: clamp(.37, var(--fill), 1);
+}
+
+.splash-caption {
+  fill: #ecf9fc;
+  opacity: var(--fill);
+  font: 700 9px Arial, sans-serif;
+  letter-spacing: 1px;
 }
 
 .splash-trails {
-  overflow: visible;
   opacity: 0;
+}
+
+.splash-trail {
   stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-dasharray: .36 1;
+  stroke-dashoffset: .36;
 }
 
-.splash-trail-front {
-  stroke: #f0ffff;
-  stroke-width: .66;
-}
-
-.splash-trail-halo {
-  stroke: #96ecf5;
-  stroke-width: 2.25;
-  opacity: .42;
-}
-
-@media (max-width: 600px) {
-  .splash-stage { width: min(87vw, 125vh); }
-}
+.splash-trail-0 { stroke: #b6faff; stroke-width: 3.3; }
+.splash-trail-1 { stroke: #e6ffff; stroke-width: 1.5; }
+.splash-trail-2 { stroke: #8debf7; stroke-width: 4; opacity: .46; }
 
 @media (prefers-reduced-motion: reduce) {
   .splash-screen:not([hidden]) { display: none; }
